@@ -37,6 +37,9 @@ brew 'watch'
 brew 'wdiff'
 brew 'wget'
 
+# video compression and stuff
+brew'ffmpeg'
+
 brew 'ctags'
 tap "universal-ctags/universal-ctags"
 brew 'cscope'

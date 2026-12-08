@@ -131,6 +131,13 @@ test -d ~/.dotnet/tools && export PATH="$HOME/.dotnet/tools:$PATH"
 
 test which zoxide && eval "$(zoxide init zsh)"
 
+# for ctrl-r fzf support
+source <(fzf --zsh)
+# may need this line aswell
+# bindkey '^R' fzf-history-widget
+# use following to check current binding for '^R'
+# bindkey '^R'
+
 # _ext zsh files are for user specific edits to the zsh environment
 test -e ~/.zshrc_ext && . ~/.zshrc_ext
 
