@@ -1,7 +1,7 @@
 from pathlib import Path
 import shutil
 
-def copy_files_by_extension(input_directory: str, target_directory: str, extensions: list[str]) -> None:
+def copy_files_by_extension(input_directory: str, target_directory: str, extensions: list[str], should_exclude: bool) -> None:
   input_path = Path(input_directory)
   target_path = Path(target_directory)
   # Normalize extensions (e.g. ".py", ".txt")
@@ -24,7 +24,7 @@ def copy_files_by_extension(input_directory: str, target_directory: str, extensi
     # Copy matching files
     for filename in files:
       source_file = current_dir / filename
-      if source_file.suffix.lower() in extensions_:
+      if (not should_exclude and source_file.suffix.lower() in extensions_) or (should_exclude and source_file.suffix.lower() not in extensions_):
         target_file = target_current_dir / filename
         shutil.copy2(source_file, target_file)
         print(f"Copied: {source_file} -> {target_file}")
@@ -43,5 +43,6 @@ if __name__ == "__main__":
   copy_files_by_extension(
     INPUT_DIRECTORY,
     TARGET_DIRECTORY,
-    EXTENSIONS
+    EXTENSIONS,
+    False
   )
